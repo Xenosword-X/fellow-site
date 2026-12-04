@@ -270,6 +270,34 @@
 				font-size: 28px;
 			}
 		}
+
+		/* 左側目錄：桌機捲動時固定在 header 下方，目前段落高亮 */
+		html {
+			scroll-padding-top: 80px;
+		}
+
+		@media screen and (min-width:768px) {
+			.menu_Left > div {
+				position: sticky;
+				top: 80px;
+				max-height: calc(100vh - 100px);
+				overflow-y: auto;
+			}
+
+			.menu_ul2 li {
+				border-left: 3px solid transparent;
+				padding-left: 8px;
+			}
+
+			.menu_ul2 li.active {
+				border-left-color: #03c8a8;
+			}
+
+			.menu_ul2 li.active a {
+				color: #03c8a8;
+				font-weight: normal;
+			}
+		}
 	</style>
 
 	<!-- Google Tag Manager -->
@@ -1126,6 +1154,27 @@
 	    })();
 	</script>
 	<!-- layout:footer-script END -->
+	<!-- 左側目錄：捲動時標示目前段落 -->
+	<script>
+		(function () {
+			var items = [];
+			document.querySelectorAll('.menu_ul2 a[href^="#"]').forEach(function (a) {
+				var sec = document.getElementById(a.getAttribute('href').slice(1));
+				if (sec) items.push({ sec: sec, li: a.parentNode });
+			});
+			if (!items.length) return;
+			function update() {
+				var current = null;
+				items.forEach(function (it) {
+					if (it.sec.getBoundingClientRect().top <= 120) current = it;
+				});
+				items.forEach(function (it) { it.li.classList.toggle('active', it === current); });
+			}
+			window.addEventListener('scroll', update, { passive: true });
+			window.addEventListener('resize', update);
+			update();
+		})();
+	</script>
 
 </body>
 
