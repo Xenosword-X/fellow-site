@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<div class="footer">
+    <ul class="footer_map">
+        <li>
+            <a href="https://trade.1111.com.tw/web/fellow/" title="公司首頁">公司首頁</a>
+        </li>
+        <li>
+            <a href="category/category-all.html" title="清潔設備">清潔設備</a>
+        </li>
+        <li>
+            <a href="floor-sweeping-machine.html" title="挑選指南">挑選指南</a>
+        </li>
+        <li>
+            <a href="contact.html" title="服務據點">服務據點</a>
+        </li>
+    </ul>
+    <p>©2027 飛樂科技版權所有</p>
+</div>
+<!-- 回到頂端按鈕語法 start-->
+<script>
+    (function () {
+        $("body").append(
+            "<img id='goTopButton' style='display: none; z-index: 5; cursor: pointer;' title='回到頂端'/>"
+        );
+        var img = "img/arrows.png",
+            locatioin = 6.58 / 8, // 按鈕出現在螢幕的高度
+            right = 10, // 距離右邊 px 值
+            opacity = 0.6, // 透明度
+            speed = 200, // 捲動速度0.2秒
+            $button = $("#goTopButton"),
+            $body = $(document),
+            $win = $(window);
+        $button.attr("src", img);
+        $button.on({
+            mouseover: function () {
+                $button.css("opacity", 1);
+            },
+            mouseout: function () {
+                $button.css("opacity", opacity);
+            },
+            click: function () {
+                $("html, body").animate({ scrollTop: 0 }, speed);
+            },
+        });
+        window.goTopMove = function () {
+            var scrollH = $body.scrollTop(),
+                winH = $win.height(),
+                css = {
+                    top: winH * locatioin + "px",
+                    position: "fixed",
+                    right: right,
+                    opacity: opacity,
+                };
+            if (scrollH > 20) {
+                $button.css(css);
+                $button.fadeIn("slow");
+            } else {
+                $button.fadeOut("slow");
+            }
+        };
+        $win.on({
+            scroll: function () {
+                goTopMove();
+            },
+            resize: function () {
+                goTopMove();
+            },
+        });
+    })();
+</script>

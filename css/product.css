@@ -1,0 +1,189 @@
+.price {
+    font-size: 1.3em;
+    color: #f00;
+}
+
+.focus {
+    color: #f00;
+}
+
+table {
+    max-width: 1000px;
+    /* text-align: center; */
+}
+
+.the {
+    background-color: #fad2e1;
+    font-size: 13pt;
+    text-align: center;
+    height: 40px;
+}
+
+td {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #555;
+    padding: 10px;
+    border-bottom: 1px solid #aaa;
+}
+
+.title {
+    font-size: 1.3em;
+    background-color: #fad2e1;
+    padding: 5px;
+}
+
+.table-line {
+    border: 1px solid #aaa;
+}
+
+.li-Left {
+    text-align: start;
+}
+
+.product-img {
+    max-width: 480px;
+}
+
+.cate_h1 {
+    color: #fff;
+    background-color: #3c6e71;
+    padding: 15px;
+    border-radius: 10px 10px 0 0;
+}
+
+.small_title {
+    font-size: 15pt;
+    display: inline-block;
+}
+
+h2.cate_h2 {
+    font-size: 1.5rem;
+    border-Left: solid 12px #168aad;
+    padding: 5px;
+    margin-bottom: 0px;
+}
+
+h3.cate_h3 {
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 5px;
+    margin-bottom: 0px;
+    background-color: #cbdfbd;
+}
+
+.cate_p {
+    padding-left: 20px;
+}
+
+/* 影片在手機尺寸 */
+.video {
+    width: 357px;
+    height: 190px;
+    padding: 5px 5px 5px 20px;
+}
+
+.title_style {
+    width: 100%;
+    margin: auto;
+    background-color: #dfe7fd;
+    padding: 2px 10px 5px 10px;
+    border-radius: 5px 5px 0 0;
+    margin-bottom: 0px;
+}
+
+.title_side {
+    width: 100%;
+    margin: auto;
+    border: 1px solid #ddd;
+    border-top: 0;
+    padding: 10px;
+}
+
+.tab_style {
+    width: 100%;
+    margin: auto;
+    background-color: #dfe7fd;
+    padding: 2px 10px 5px 10px;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0px;
+}
+
+.tab_side {
+    width: 100%;
+    margin: auto;
+    border: 1px solid #ddd;
+    border-top: 0;
+    padding: 10px;
+}
+
+.tc_side {
+    width: 97%;
+    padding: 10px;
+    margin: auto;
+    background-color: #fad2e1;
+}
+
+/* 錨點偏移 */
+:target {
+    padding-top: 65px;
+    margin-top: -65px;
+}
+
+@media screen and (min-width:768px) {
+
+
+    h2.cate_h2 {
+        font-size: 1.8rem;
+    }
+
+    h3.cate_h3 {
+        font-size: 1.2rem;
+    }
+
+    /* 影片在桌機尺寸 */
+    .video {
+        width: 785px;
+        height: 400px;
+        padding: 10px 10px 10px 100px;
+    }
+
+    .title_style {
+        width: 80%;
+        margin: auto;
+        background-color: #dfe7fd;
+        padding: 2px 10px 5px 10px;
+        border-radius: 10px 10px 0 0;
+        margin-bottom: 0px;
+    }
+
+    .title_side {
+        width: 80%;
+        margin: auto;
+        border: 1px solid #ddd;
+        border-top: 0;
+        padding: 10px;
+    }
+
+    .tab_style {
+        width: 100%;
+        margin: auto;
+        background-color: #dfe7fd;
+        padding: 2px 10px 5px 10px;
+        border-radius: 10px 10px 0 0;
+        margin-bottom: 0px;
+    }
+
+    .tab_side {
+        width: 100%;
+        margin: auto;
+        border: 1px solid #ddd;
+        border-top: 0;
+        padding: 10px;
+    }
+}
+
+@media screen and (min-width:1024px) {
+    h2.cate_h2 {
+        font-size: 2rem;
+    }
+}
