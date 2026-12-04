@@ -298,6 +298,90 @@
 				font-weight: normal;
 			}
 		}
+
+		/* 手機版目錄：麵包屑下方，捲動時固定在 header 下方，可展開 */
+		.toc-mobile {
+			position: sticky;
+			top: 60px;
+			z-index: 4;
+			margin: 0 12px 1rem;
+			background-color: #fff;
+			border: 1px solid #03c8a8;
+			border-radius: 4px;
+			box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+		}
+
+		.toc-mobile summary {
+			display: flex;
+			align-items: center;
+			padding: 8px 12px;
+			background-color: #03c8a8;
+			color: #fff;
+			cursor: pointer;
+			list-style: none;
+		}
+
+		.toc-mobile summary::-webkit-details-marker {
+			display: none;
+		}
+
+		.toc-mobile summary::after {
+			content: "▾";
+			margin-left: 8px;
+			transition: transform 0.2s;
+		}
+
+		.toc-mobile[open] summary::after {
+			transform: rotate(180deg);
+		}
+
+		.toc-mobile .toc-label {
+			flex-shrink: 0;
+			font-weight: bold;
+		}
+
+		.toc-mobile .toc-current {
+			flex: 1;
+			min-width: 0;
+			margin-left: 10px;
+			font-size: 15px;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+
+		.toc-mobile ul {
+			list-style: none;
+			margin: 0;
+			padding: 6px 0;
+			max-height: calc(100vh - 160px);
+			overflow-y: auto;
+		}
+
+		.toc-mobile li a {
+			display: block;
+			padding: 8px 12px;
+			border-left: 3px solid transparent;
+			color: #555;
+			text-decoration: none;
+		}
+
+		.toc-mobile li.active a {
+			border-left-color: #03c8a8;
+			color: #03c8a8;
+		}
+
+		@media screen and (max-width:767.98px) {
+			html {
+				scroll-padding-top: 120px;
+			}
+		}
+
+		@media screen and (min-width:768px) {
+			.toc-mobile {
+				display: none;
+			}
+		}
 	</style>
 
 	<!-- Google Tag Manager -->
@@ -385,6 +469,22 @@
 					</ol>
 				</div>
 				<!-- 麵包屑結束 -->
+				<!-- 手機版目錄 -->
+				<details class="toc-mobile">
+					<summary><span class="toc-label">掃地機挑選目錄</span><span class="toc-current"></span></summary>
+					<ul>
+						<li><a href="#section1">掃地機是什麼？家用和工業差在哪</a></li>
+						<li><a href="#section2">掃地機器人值得買嗎？</a></li>
+						<li><a href="#section3">掃地機器人跟洗地機、吸塵器比較</a></li>
+						<li><a href="#section4">家用掃地機器人怎麼挑？</a></li>
+						<li><a href="#section5">工業掃地機怎麼挑？</a></li>
+						<li><a href="#section6">掃地機一台多少錢？</a></li>
+						<li><a href="#section7">飛樂工業掃地機推薦</a></li>
+						<li><a href="#section8">掃地機保養、耗材與售後</a></li>
+						<li><a href="#section9">掃地機常見問題 FAQ</a></li>
+						<li><a href="#section10">結論</a></li>
+					</ul>
+				</details>
 				<div class="cate">
 					<h1 class="cate_h1">【2027掃地機推薦】家用掃地機器人、工業掃地機怎麼挑？規格、價格、保養一次看懂</h1>
 					<!--作者 日期 LIKE-->
@@ -1154,21 +1254,34 @@
 	    })();
 	</script>
 	<!-- layout:footer-script END -->
-	<!-- 左側目錄：捲動時標示目前段落 -->
+	<!-- 左側目錄與手機版目錄：捲動時標示目前段落 -->
 	<script>
 		(function () {
+			var mobile = document.querySelector('.toc-mobile');
+			var currentText = mobile && mobile.querySelector('.toc-current');
 			var items = [];
 			document.querySelectorAll('.menu_ul2 a[href^="#"]').forEach(function (a) {
-				var sec = document.getElementById(a.getAttribute('href').slice(1));
-				if (sec) items.push({ sec: sec, li: a.parentNode });
+				var href = a.getAttribute('href');
+				var sec = document.getElementById(href.slice(1));
+				var m = mobile && mobile.querySelector('a[href="' + href + '"]');
+				if (sec) items.push({ sec: sec, li: a.parentNode, mli: m && m.parentNode, text: a.textContent });
 			});
 			if (!items.length) return;
 			function update() {
 				var current = null;
 				items.forEach(function (it) {
-					if (it.sec.getBoundingClientRect().top <= 120) current = it;
+					if (it.sec.getBoundingClientRect().top <= 130) current = it;
 				});
-				items.forEach(function (it) { it.li.classList.toggle('active', it === current); });
+				items.forEach(function (it) {
+					it.li.classList.toggle('active', it === current);
+					if (it.mli) it.mli.classList.toggle('active', it === current);
+				});
+				if (currentText) currentText.textContent = current ? current.text : '';
+			}
+			if (mobile) {
+				mobile.querySelectorAll('a').forEach(function (a) {
+					a.addEventListener('click', function () { mobile.open = false; });
+				});
 			}
 			window.addEventListener('scroll', update, { passive: true });
 			window.addEventListener('resize', update);
