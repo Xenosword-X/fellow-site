@@ -53,7 +53,7 @@ for h, f in [("header.html", "footer.html"), ("header2.html", "footer2.html")]:
 pages = []
 for d, _, files in os.walk(ROOT):
     rel_d = os.path.relpath(d, ROOT).replace(os.sep, "/")
-    if rel_d.split("/")[0] in ("_mirror", ".git", ".claude", "css", "js", "img"):
+    if rel_d.split("/")[0] in ("_mirror", "_site", "_notes", ".git", ".github", ".claude", "css", "js", "img"):
         continue
     for fn in files:
         if fn.endswith(".html") and not (rel_d == "." and fn in SKIP):

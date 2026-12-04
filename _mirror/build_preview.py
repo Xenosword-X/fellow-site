@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "_site")
 BASE = "https://trade.1111.com.tw/web/fellow/"
 SKIP_DIRS = {"_mirror", "_notes", "_site", ".git", ".github", ".claude", "__pycache__"}
-SKIP_FILES = {"README.md", ".gitignore", "header.html", "footer.html", "header2.html", "footer2.html"}
+SKIP_FILES = {"README.md", ".gitignore", ".gitattributes", "header.html", "footer.html", "header2.html", "footer2.html"}
 
 GTM_RE = re.compile(
     r"[ \t]*<!-- Google Tag Manager( \(noscript\))? -->.*?<!-- End Google Tag Manager( \(noscript\))? -->[ \t]*\r?\n?",
